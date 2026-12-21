@@ -7,11 +7,10 @@
 .order-page .nav-burger span { background: #353b37; }
 .order-page .nav-right .btn { padding: .65rem 1rem; border-radius: 6px; }
 .order-main { padding-top: 2rem; padding-bottom: 4rem; }
-.order-intro { margin-bottom: 1.7rem; }
-.order-breadcrumb { color: #66706a; font-size: .78rem; margin-bottom: .55rem; }
-.order-breadcrumb a:hover { color: var(--maroon); }
-.order-intro h1 { font-size: 2.1rem; font-weight: 800; letter-spacing: 0; }
-.order-intro > p:last-child { max-width: 650px; margin-top: .45rem; color: #5c645e; font-size: .92rem; line-height: 1.55; }
+.order-hero { position: relative; display: grid; align-items: center; min-height: min(38vh, 320px); }
+.order-hero .prod-hero-content { padding-block: 2.5rem; }
+.order-hero .prod-hero-content h1 { letter-spacing: 0; }
+.order-hero .prod-hero-content p { margin-bottom: 0; color: #fff; }
 .order-layout { display: grid; grid-template-columns: minmax(0, 1fr) 355px; align-items: start; gap: 1.15rem; }
 .order-form { min-width: 0; display: grid; gap: 1rem; }
 .order-section { background: #fff; border: 1px solid #e1e3df; border-radius: 8px; padding: 1.35rem; }

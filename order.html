@@ -23,8 +23,16 @@
   </nav>
   <div class="mobile-nav" id="mobile-nav" role="dialog" aria-label="Mobile navigation" aria-hidden="true"><button class="mobile-nav-close" id="nav-close" type="button" aria-label="Close menu">&times;</button><nav class="mobile-nav-links"><a href="index.html" class="mobile-nav-link">Home</a><a href="products.html" class="mobile-nav-link">Products</a><a href="order.html" class="mobile-nav-link" aria-current="page">Place Order</a><a href="index.html#bulk-offers" class="mobile-nav-link">Bulk Offers</a><a href="index.html#quote-form" class="mobile-nav-link">Contact</a></nav><div class="mobile-nav-cta"><a href="tel:+918886100063" class="btn btn-outline btn-lg btn-full">Call Now</a></div></div>
 
-  <main class="order-main container">
-    <div class="order-intro"><p class="order-breadcrumb"><a href="index.html">Home</a> / Place an order</p><h1>Place an order</h1><p>Choose your products and tell us where to deliver. Our Tirupati team will confirm the final price and dispatch date.</p></div>
+  <main>
+    <section class="order-hero" aria-labelledby="order-title">
+      <div class="prod-hero-bg" aria-hidden="true"></div>
+      <div class="prod-hero-overlay" aria-hidden="true"></div>
+      <div class="prod-hero-content container">
+        <h1 class="h-display" id="order-title">Place an order</h1>
+        <p>Choose your products and tell us where to deliver. Our Tirupati team will confirm the final price and dispatch date.</p>
+      </div>
+    </section>
+    <div class="order-main container">
     <div class="order-layout">
       <form id="order-form" class="order-form" novalidate>
         <section class="order-section" aria-labelledby="order-products-title"><div class="order-section-title"><span>01</span><div><h2 id="order-products-title">Choose products &amp; quantity</h2><p>Enter pieces or the unit shown for each product.</p></div></div><div class="order-products" id="order-products"></div><p class="order-catalog-status" id="order-catalog-status" role="status" aria-live="polite">Loading current catalogue...</p></section>
@@ -40,6 +48,7 @@
     </div>
 
     <section class="order-review" id="order-review" aria-labelledby="order-review-title" hidden><div class="order-review-head"><span class="order-review-check" aria-hidden="true">&#10003;</span><div><h2 id="order-review-title">Ready to send</h2><p>Your order request is prepared. It has not been received by SS Bricks yet.</p></div></div><div id="order-review-details" class="order-review-details"></div><p>Open WhatsApp and press <strong>Send</strong> to submit your request to our team. We will call to confirm pricing and dispatch.</p><div class="order-review-actions"><a class="btn btn-maroon" id="order-whatsapp-link" href="#" target="_blank" rel="noopener">Continue on WhatsApp</a><button class="btn btn-outline" id="order-edit" type="button">Edit request</button></div></section>
+    </div>
   </main>
   <footer class="order-footer"><div class="container"><span>SS Bricks &middot; Tirupati, Andhra Pradesh 517501</span><a href="tel:+918886100063">Call 088861 00063</a></div></footer>
   <script src="js/order.js"></script>
