@@ -484,9 +484,8 @@ h1,h2,h3,h4,h5 { font-family: var(--font-h); line-height: 1.15; color: var(--cha
   border-radius: var(--r-lg); overflow: hidden; transition: var(--t);
 }
 .prod-prev-card:hover { transform: translateY(-5px); box-shadow: var(--sh-lg); }
-.prod-prev-img { position: relative; aspect-ratio: 4/3; overflow: hidden; }
-.prod-prev-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease); }
-.prod-prev-card:hover .prod-prev-img img { transform: scale(1.08); }
+.prod-prev-img { position: relative; aspect-ratio: 4/3; overflow: hidden; background: #ddd8cc; }
+.prod-prev-img img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .prod-prev-start {
   position: absolute; bottom: 0.75rem; left: 0.75rem;
   background: var(--maroon); color: var(--white);
