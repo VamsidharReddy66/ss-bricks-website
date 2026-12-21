@@ -649,9 +649,8 @@ h1,h2,h3,h4,h5 { font-family: var(--font-h); line-height: 1.15; color: var(--cha
 .prod-detail-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
 .prod-detail:nth-child(even) .prod-detail-inner { direction: rtl; }
 .prod-detail:nth-child(even) .prod-detail-inner > * { direction: ltr; }
-.prod-img-wrap { border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4/3; position: relative; }
-.prod-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease); }
-.prod-img-wrap:hover img { transform: scale(1.04); }
+.prod-img-wrap { width: 100%; max-width: 1080px; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 1 / 1; position: relative; background: #ddd8cc; }
+.prod-img-wrap img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .prod-img-price {
   position: absolute; top: 1.2rem; left: 1.2rem;
   background: rgba(245,241,234,0.95); backdrop-filter: blur(8px);
