@@ -615,6 +615,11 @@ h1,h2,h3,h4,h5 { font-family: var(--font-h); line-height: 1.15; color: var(--cha
 .footer-social { display: flex; gap: 0.6rem; margin-top: 1.5rem; }
 .social-icon { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; color: rgba(255,255,255,0.45); transition: var(--t-fast); }
 .social-icon:hover { background: var(--maroon); border-color: var(--maroon); color: var(--white); }
+.social-icon:has(img) { background: #fff; border-color: #ddd; }
+.social-icon:has(img):hover, .social-icon:has(img):focus-visible { border-color: var(--maroon); }
+.social-icon img { display: block; }
+.order-footer .footer-social { margin-top: 0; }
+.payment-shell .footer-social { justify-content: center; }
 .footer-col h4 { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.85); margin-bottom: 1.1rem; }
 .footer-col ul { display: flex; flex-direction: column; gap: 0.6rem; }
 .footer-col ul li a { font-size: 0.85rem; color: rgba(255,255,255,0.4); transition: var(--t-fast); }
