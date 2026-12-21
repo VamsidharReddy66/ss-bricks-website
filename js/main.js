@@ -562,7 +562,6 @@
   }
 
   initCalculator('home-');
-  initCalculator('prod-');
   loadPublicProducts().catch(error => {
     console.error(error);
   });
