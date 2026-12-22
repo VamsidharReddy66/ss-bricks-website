@@ -642,6 +642,17 @@ h1,h2,h3,h4,h5 { font-family: var(--font-h); line-height: 1.15; color: var(--cha
 .footer-bottom-links a { font-size: 0.8rem; color: rgba(255,255,255,0.28); transition: var(--t-fast); }
 .footer-bottom-links a:hover { color: rgba(255,255,255,0.6); }
 
+/* Keep public-page copy readable on both light and dark surfaces. */
+body:not(.admin-body) { --taupe: #202020; color: #202020; }
+body:not(.admin-body) :is(input, textarea)::placeholder { color: #595959; opacity: 1; }
+#footer :is(.logo-sub, .footer-brand p, .footer-col ul li a, .fc-text, .fc-text a,
+  .footer-bottom p, .footer-bottom-links a),
+#why :is(.section-head p, .why-card p),
+.hero-sub, .hero-scroll, .final-cta-inner p, .prod-hero-content p,
+.hero-price-card :is(.hpc-label, .hpc-bulk, .hpc-bulk strong, .hpc-item, .hpc-quick-buy-head > span) {
+  color: #fff;
+}
+
 /* ── PRODUCTS PAGE ───────────────────────────────────────── */
 #prod-hero {
   position: relative; min-height: 52vh; display: flex; align-items: center; overflow: hidden;
