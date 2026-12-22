@@ -13,7 +13,14 @@
   const productList = document.getElementById('order-products');
   const error = document.getElementById('order-error');
   const review = document.getElementById('order-review');
-  const currency = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
+  const currency = {
+    format(value) {
+      return '\u20b9' + value.toLocaleString('en-IN', {
+        minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
+        maximumFractionDigits: 2,
+      });
+    },
+  };
   const number = new Intl.NumberFormat('en-IN');
 
   function escapeHtml(value) {
