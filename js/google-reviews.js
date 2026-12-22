@@ -86,10 +86,7 @@
       const response = await fetch(`${window.SSB_API_BASE_URL || ''}/api/google-reviews`);
       if (!response.ok) throw new Error('Google reviews unavailable');
       const { data } = await response.json();
-      if (!data?.reviews?.length) {
-        status.textContent = 'No Google reviews to display.';
-        return;
-      }
+      if (!data) throw new Error('Missing Google reviews response');
       const cards = data.reviews.map(buildCard);
       track.replaceChildren(...cards);
       const summary = document.getElementById('review-summary');
@@ -100,7 +97,15 @@
       document.getElementById('review-source').append(sourceLink('Google Maps', data.url));
       widget.hidden = false;
       status.hidden = true;
-      wirePagination(cards);
+      if (cards.length) {
+        wirePagination(cards);
+      } else {
+        track.hidden = true;
+        controls.hidden = true;
+        const notice = element('p', 'review-status');
+        notice.append('Individual reviews are unavailable here. ', sourceLink('Read reviews on Google Maps', data.url));
+        document.getElementById('review-source').replaceWith(notice);
+      }
     } catch {
       status.textContent = 'Google reviews are temporarily unavailable.';
     }

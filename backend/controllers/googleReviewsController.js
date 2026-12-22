@@ -29,8 +29,9 @@ async function listGoogleReviews(_req, res) {
     if (!response.ok) return errorResponse(res, 502, 'Google reviews are unavailable.');
 
     const place = await response.json();
-    const reviews = (place.reviews ?? []).slice(0, 5).map(review => ({
-      text: review.text?.text ?? '',
+    const sourceReviews = Array.isArray(place.reviews) ? place.reviews : [];
+    const reviews = sourceReviews.slice(0, 5).map(review => ({
+      text: review.text?.text || review.originalText?.text || '',
       rating: review.rating,
       date: review.relativePublishTimeDescription,
       url: httpsUrl(review.googleMapsUri),
@@ -46,6 +47,7 @@ async function listGoogleReviews(_req, res) {
       name: place.displayName?.text,
       rating: place.rating,
       count: place.userRatingCount,
+      returnedReviewCount: sourceReviews.length,
       url: httpsUrl(place.googleMapsUri),
       reviews,
     } });
