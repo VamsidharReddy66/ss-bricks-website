@@ -819,6 +819,27 @@ body:not(.admin-body) :is(input, textarea)::placeholder { color: #595959; opacit
   }
 }
 
+/* Card collections swipe independently of the page on narrow screens. */
+@media (max-width: 767px) {
+  :is(.price-grid, .bulk-grid, .why-grid, .prod-preview-grid, .testimonial-grid, .notes-grid) {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(86%, 22rem);
+    gap: 1rem;
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x proximity;
+    padding: 1rem 0 .85rem;
+  }
+  :is(.price-grid, .bulk-grid, .why-grid, .prod-preview-grid, .testimonial-grid, .notes-grid) > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    scroll-snap-align: start;
+  }
+  .comp-table-wrap { overscroll-behavior-inline: contain; }
+}
+
 /* Sticky WhatsApp floating button */
 .wa-float {
   position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 800;
