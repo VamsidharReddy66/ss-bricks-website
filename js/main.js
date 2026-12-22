@@ -531,7 +531,8 @@
       if (!product) return;
       const cells = row.querySelectorAll('td');
       if (cells[1]) cells[1].innerHTML = `<strong style="color:var(--maroon);">${escapeHtml(productPriceText(product))}</strong>`;
-      if (cells[5]) cells[5].textContent = `Above ${Number(product.bulkQuantity).toLocaleString('en-IN')} ${pluralUnit(product)}`;
+      const bulkOfferCell = row.querySelector('[data-bulk-offer]');
+      if (bulkOfferCell) bulkOfferCell.textContent = `Above ${Number(product.bulkQuantity).toLocaleString('en-IN')} ${pluralUnit(product)}`;
     });
   }
 
