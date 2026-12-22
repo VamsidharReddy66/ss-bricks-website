@@ -636,7 +636,13 @@
       <p class="body-md">What customers say about ordering bricks and blocks from SS Bricks.</p>
     </div>
 
-    <div class="elfsight-app-b2fbcffb-5e0e-4bcd-9807-17d01f2866f1" data-elfsight-app-lazy></div>
+    <p id="review-status" class="review-status" role="status">Loading Google reviews&hellip;</p>
+    <div id="google-reviews" hidden>
+      <p class="review-status" id="review-summary"></p>
+      <div class="testimonial-grid review-track" id="review-track" tabindex="0" role="region" aria-label="Google review cards"></div>
+      <div class="review-controls" id="review-controls" role="group" aria-label="Review pages"></div>
+      <p class="review-status" id="review-source"></p>
+    </div>
   </div>
 </section>
 
@@ -739,6 +745,6 @@
 </a>
 
 <script src="js/main.js"></script>
-<script src="https://elfsightcdn.com/platform.js" async></script>
+<script src="js/google-reviews.js" defer></script>
 </body>
 </html>

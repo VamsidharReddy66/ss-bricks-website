@@ -599,6 +599,28 @@ h1,h2,h3,h4,h5 { font-family: var(--font-h); line-height: 1.15; color: var(--cha
 .testimonial-customer strong { display: block; color: var(--charcoal); font-size: 0.84rem; }
 .testimonial-customer span:not(.testimonial-avatar) { display: block; color: var(--taupe); font-size: 0.72rem; margin-top: 0.1rem; }
 
+#testimonials .review-track {
+  --review-columns: 3;
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--review-columns) - 1) * 1rem) / var(--review-columns));
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: .5rem 0 1rem;
+}
+.review-track .testimonial-card { scroll-snap-align: start; overflow-wrap: anywhere; }
+.review-track .testimonial-avatar { object-fit: cover; }
+.review-track a, .review-status a { text-decoration: underline; }
+.review-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: .75rem; font-size: .75rem; }
+.review-status { text-align: center; margin: .65rem 0; }
+.review-controls { display: flex; justify-content: center; }
+.review-controls button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: transparent; color: var(--charcoal); }
+.review-controls button::after { content: ''; width: 9px; height: 9px; border: 1px solid currentColor; border-radius: 50%; }
+.review-controls button[aria-current="true"]::after { background: currentColor; }
+@media (max-width: 900px) { #testimonials .review-track { --review-columns: 2; } }
+@media (max-width: 600px) { #testimonials .review-track { --review-columns: 1; } }
+
 #final-cta {
   background: linear-gradient(135deg, var(--maroon) 0%, #3d0c0a 100%);
   padding: 5.5rem 0; text-align: center; position: relative; overflow: hidden;

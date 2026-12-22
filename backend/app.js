@@ -8,6 +8,7 @@ const sanitizeRequest = require('./middleware/sanitizeRequest');
 const quoteRoutes = require('./routes/quoteRoutes');
 const productRoutes = require('./routes/productRoutes');
 const calculatorRoutes = require('./routes/calculatorRoutes');
+const { listGoogleReviews } = require('./controllers/googleReviewsController');
 const paymentRoutes = require('./routes/paymentRoutes');
 const paymentController = require('./controllers/paymentController');
 const adminRoutes = require('./routes/adminRoutes');
@@ -96,6 +97,7 @@ app.use('/api/calculator', calculatorRoutes);
 app.use('/api/payment', paymentRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/spec-sheets', express.static(path.join(publicRoot, 'output', 'pdf')));
+app.get('/api/google-reviews', listGoogleReviews);
 app.use(express.static(publicRoot));
 
 app.get('/', (_req, res) => {
