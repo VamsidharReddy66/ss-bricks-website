@@ -821,6 +821,8 @@ body:not(.admin-body) :is(input, textarea)::placeholder { color: #595959; opacit
 
 /* Card collections swipe independently of the page on narrow screens. */
 @media (max-width: 767px) {
+  .form-layout { grid-template-columns: minmax(0, 1fr); }
+  .form-layout > *, .form-grid > * { min-width: 0; }
   :is(.price-grid, .bulk-grid, .why-grid, .prod-preview-grid, .testimonial-grid, .notes-grid) {
     grid-template-columns: none;
     grid-auto-flow: column;
